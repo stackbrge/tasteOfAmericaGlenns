@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glenn's Restaurant · Taste of America</title>
+<meta name="description" content="Glenn's Restaurant at Taste of America: pies, shakes, sundaes and diner favorites. Demo site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito+Sans:wght@400;600;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e23648;--red-d:#b9212f;--blue:#1c3a8f;--blue-d:#122767;--paper:#fffdf9;--ink:#14183a;--mute:#5d6285;--line:#e6e3dc;
+--display:'Alfa Slab One',Georgia,serif;--body:'Nunito Sans',system-ui,sans-serif;--mono:'Space Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:124px}
+body{font:400 17px/1.55 var(--body);color:var(--ink);background:var(--paper)}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05}
+.mono{font-family:var(--mono)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--red);color:#fff;border-bottom:4px solid var(--blue)}
+header .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font:400 22px var(--display);text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo i{color:#fff;font-style:normal;background:var(--blue);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:16px}
+nav{display:flex;gap:22px}
+nav a{text-decoration:none;font-weight:800;font-size:15px;opacity:.9}
+nav a:hover{opacity:1;text-decoration:underline}
+.btn{display:inline-block;background:#fff;color:var(--red-d);font-weight:800;text-decoration:none;padding:10px 18px;border-radius:999px;border:0;cursor:pointer;font-size:15px;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.blue{background:var(--blue);color:#fff}
+@media(max-width:700px){nav{display:none}}
+
+/* chips */
+.chips{position:sticky;top:68px;z-index:15;background:rgba(255,253,249,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.chips .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 20px;scrollbar-width:none}
+.chip{flex:none;font:700 14px var(--body);padding:8px 16px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);text-decoration:none;transition:.15s}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:64px 0 80px;background:
+ repeating-linear-gradient(90deg,transparent 0 60px,rgba(28,58,143,.04) 60px 120px)}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+.eyebrow{font:700 13px var(--mono);letter-spacing:.08em;color:var(--red-d);margin-bottom:14px}
+h1{font-size:clamp(44px,7vw,92px);color:var(--blue)}
+h1 span{display:inline-block;opacity:0;transform:translateY(.4em) rotate(4deg);animation:rise .6s cubic-bezier(.2,.8,.2,1) forwards}
+h1 em{font-style:normal;color:var(--red)}
+@keyframes rise{to{opacity:1;transform:none}}
+.lede{margin:22px 0 28px;max-width:46ch;color:var(--mute);font-size:19px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.cta .btn{padding:14px 24px;font-size:16px;background:var(--red);color:#fff}
+.cta .btn.blue{background:var(--blue)}
+.float{position:absolute;font-size:44px;opacity:.9;animation:drift 7s ease-in-out infinite;pointer-events:none}
+@keyframes drift{50%{transform:translateY(-16px) rotate(8deg)}}
+
+/* ticket */
+.ticket{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;box-shadow:0 18px 40px -18px rgba(20,24,58,.35);position:relative;transform:rotate(1.5deg)}
+.ticket::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;border-radius:14px 14px 0 0;background:repeating-linear-gradient(90deg,var(--red) 0 20px,#fff 20px 40px,var(--blue) 40px 60px,#fff 60px 80px)}
+.ticket .top{display:flex;justify-content:space-between;font:700 12px var(--mono);color:var(--mute);margin-top:6px}
+.ticket h3{font-size:30px;margin:12px 0 6px;color:var(--blue)}
+.ticket hr{border:0;border-top:2px dashed var(--line);margin:16px 0}
+.row{display:flex;justify-content:space-between;gap:12px;font:400 14px var(--mono)}
+.row b{font-weight:700}
+.total{font:700 20px var(--mono)}
+
+/* sections */
+section{padding:72px 0}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+h2{font-size:clamp(32px,4.5vw,52px);color:var(--blue);margin-bottom:8px}
+h2 small{font:700 14px var(--mono);color:var(--red-d);margin-left:10px;vertical-align:middle}
+.cat{margin-bottom:56px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.item{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 6px 18px -12px rgba(20,24,58,.3);transition:transform .2s}
+.item:hover{transform:translateY(-3px)}
+.ph{flex:none;width:104px;height:104px;border-radius:10px;display:grid;place-items:center;font:700 10px var(--mono);color:#fff;text-align:center;
+ background:repeating-linear-gradient(45deg,var(--blue) 0 10px,var(--blue-d) 10px 20px)}
+.ph.r{background:repeating-linear-gradient(45deg,var(--red) 0 10px,var(--red-d) 10px 20px)}
+.item h3{font:800 18px var(--body)}
+.item p{font-size:14px;color:var(--mute);margin:2px 0 6px}
+.price{font:700 15px var(--mono);color:var(--red-d)}
+@media(max-width:800px){.hero .wrap,.grid,.visit-grid,.about-grid{grid-template-columns:1fr}.ticket{transform:none}}
+
+/* about */
+.about{background:var(--blue);color:#fff}
+.about h2{color:#fff}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about p{opacity:.9;margin-top:14px}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.photos .ph{width:100%;height:150px;border:3px solid #fff;border-radius:12px}
+.photos .ph:nth-child(2){transform:translateY(18px)}
+
+/* visit */
+.visit-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:32px;margin-top:22px}
+.visit-grid iframe{width:100%;min-height:340px;border:0;border-radius:14px;border:1px solid var(--line)}
+.info div{padding:12px 0;border-bottom:2px dashed var(--line)}
+.info b{display:block;font:700 12px var(--mono);color:var(--red-d)}
+
+footer{background:var(--red);color:#fff;text-align:center;padding:28px 20px;border-top:6px solid var(--blue);font-size:14px}
+
+/* loader */
+#intro{position:fixed;inset:0;z-index:100;cursor:pointer}
+#intro .half{position:absolute;left:0;right:0;height:50%;background:var(--blue);transition:transform .7s cubic-bezier(.7,0,.2,1)}
+#intro .t{top:0}#intro .b{bottom:0;background:var(--blue-d)}
+#intro .stars{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#fff;transition:opacity .25s}
+#intro .stars div{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 18px;font-size:34px;margin-bottom:18px}
+#intro .stars i{font-style:normal;color:#ffffff30;transition:color .15s,transform .3s}
+#intro .stars i.on{color:#fff;transform:scale(1.15) rotate(72deg)}
+#intro .stars p{font:400 26px var(--display)}
+#intro.go .stars{opacity:0}
+#intro.go .t{transform:translateY(-100%)}
+#intro.go .b{transform:translateY(100%)}
+@media(prefers-reduced-motion:reduce){#intro{display:none}.reveal{opacity:1;transform:none;transition:none}h1 span{animation:none;opacity:1;transform:none}.float{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div id="intro" aria-hidden="true">
+  <div class="half t"></div><div class="half b"></div>
+  <div class="stars"><div></div><p>Glenn's</p></div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><i>★</i>Glenn's</a>
+    <nav><a href="#menu">Menu</a><a href="#about">Our story</a><a href="#visit">Visit</a></nav>
+    <a class="btn" href="tel:+15555550123">Call</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <span class="float" style="left:4%;top:14%">🥧</span>
+  <span class="float" style="left:46%;top:6%;animation-delay:-2s">🧁</span>
+  <span class="float" style="right:3%;bottom:8%;animation-delay:-4s">🍦</span>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">GLENN'S RESTAURANT · TASTE OF AMERICA</p>
+      <h1 id="h1">Big flavor. <em>Pure</em> Americana.</h1>
+      <p class="lede">Slow-baked pies, thick shakes and diner classics, served up next to the dessert counter you already love.</p>
+      <div class="cta"><a class="btn" href="#menu">See the menu</a><a class="btn blue" href="#visit">Get directions</a></div>
+    </div>
+    <div class="ticket">
+      <div class="top"><span>TODAY'S SPECIAL</span><span>No. 0412</span></div>
+      <h3>Pie &amp; Shake Combo</h3>
+      <p>Any slice of pie with a hand-spun shake.</p>
+      <hr>
+      <div class="row"><span>Slice of pie</span><b>$5.50</b></div>
+      <div class="row"><span>Classic shake</span><b>$6.00</b></div>
+      <div class="row"><span>Combo savings</span><b>-$2.00</b></div>
+      <hr>
+      <div class="row total"><span>TOTAL</span><span>$9.50</span></div>
+    </div>
+  </div>
+</div>
+
+<nav class="chips" aria-label="Menu categories"><div class="wrap" id="chips"></div></nav>
+
+<section id="menu"><div class="wrap" id="cats"></div></section>
+
+<section class="about" id="about"><div class="wrap about-grid">
+  <div class="reveal">
+    <h2>A little slice of home.</h2>
+    <p>Glenn's grew out of the Taste of America dessert store with one idea: good food should feel like a summer cookout. Everything is made fresh, served warm, and never rushed.</p>
+    <p>Placeholder story. Final copy comes from the owner.</p>
+  </div>
+  <div class="photos reveal"><div class="ph">PHOTO</div><div class="ph r">PHOTO</div><div class="ph r">PHOTO</div><div class="ph">PHOTO</div></div>
+</div></section>
+
+<section id="visit"><div class="wrap reveal">
+  <h2>Come hungry.</h2>
+  <div class="visit-grid">
+    <div class="info">
+      <div><b>ADDRESS</b>123 Main Street, Your Town (placeholder)</div>
+      <div><b>HOURS</b>Mon–Thu 11am–9pm<br>Fri–Sun 11am–11pm</div>
+      <div><b>PHONE</b><a href="tel:+15555550123">(555) 555-0123</a></div>
+      <div><b>SOCIAL</b>@glennsrestaurant (placeholder)</div>
+    </div>
+    <iframe title="Map" loading="lazy" src="https://www.google.com/maps?q=Times+Square+New+York&output=embed"></iframe>
+  </div>
+</div></section>
+</main>
+
+<footer>© 2026 Glenn's Restaurant · Taste of America · Demo site, placeholder content</footer>
+
+<script>
+const MENU={
+ "Pies":[["Apple Pie","Cinnamon apples, flaky butter crust.","5.50"],["Pecan Pie","Rich, nutty, caramel-sweet.","6.00"],["Key Lime Pie","Tart and cool, graham crust.","5.75"],["Cherry Pie","Lattice top, tart cherries.","5.50"]],
+ "Shakes & Floats":[["Classic Shake","Vanilla, chocolate or strawberry.","6.00"],["Cookies & Cream","Crushed cookies, whipped cream.","6.75"],["Root Beer Float","Old-fashioned, two scoops.","5.50"],["Peanut Butter Shake","Thick, salty-sweet.","6.75"]],
+ "Sundaes":[["Hot Fudge Sundae","Vanilla, fudge, cherry on top.","7.00"],["Banana Split","Three scoops, three toppings.","9.00"],["Brownie Sundae","Warm brownie, caramel drizzle.","8.00"],["Red, White & Blue","Strawberry, vanilla, blueberry.","7.50"]],
+ "Diner Classics":[["Cheeseburger","Griddled patty, American cheese.","11.00"],["Chicken Tenders","Crispy, with honey mustard.","10.00"],["Grilled Cheese","Sourdough, extra sharp cheddar.","8.50"],["Loaded Fries","Cheese, bacon, scallion.","7.50"]]};
+const slug=s=>s.toLowerCase().replace(/[^a-z]+/g,'-');
+let n=0;
+document.getElementById('cats').innerHTML=Object.entries(MENU).map(([c,items])=>`
+ <div class="cat reveal" id="${slug(c)}"><h2>${c.replace('&','&amp;')}<small>${String(items.length).padStart(2,'0')} items</small></h2>
+ <div class="grid">${items.map(([a,b,p])=>`<article class="item"><div class="ph ${n++%2?'r':''}">PHOTO</div><div><h3>${a}</h3><p>${b}</p><span class="price">$${p}</span></div></article>`).join('')}</div></div>`).join('');
+const chips=document.getElementById('chips');
+chips.innerHTML=Object.keys(MENU).map(c=>`<a class="chip" href="#${slug(c)}">${c.replace('&','&amp;')}</a>`).join('');
+
+// headline word-by-word
+const h1=document.getElementById('h1');
+let i=0;
+(function wrap(node){[...node.childNodes].forEach(ch=>{
+ if(ch.nodeType===3){const f=document.createDocumentFragment();ch.textContent.split(/(\s+)/).forEach(w=>{if(!w.trim()){f.append(w);return}const s=document.createElement('span');s.textContent=w;s.style.animationDelay=(i++*.1+.3)+'s';f.append(s)});ch.replaceWith(f)}else wrap(ch)})})(h1);
+
+// reveal + active chip
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const cio=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)chips.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.hash==='#'+x.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('.cat').forEach(el=>cio.observe(el));
+
+// loader: stars fill, field splits open. Once per session; ?intro replays.
+(function(){
+ const el=document.getElementById('intro');
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(reduce||(sessionStorage.seen&&!/[?&]intro/.test(location.search))){el.remove();return}
+ sessionStorage.seen=1;
+ const box=el.querySelector('.stars div');
+ box.innerHTML='<i>★</i>'.repeat(10);
+ const stars=[...box.children];let k=0;
+ const t=setInterval(()=>{stars[k++]?.classList.add('on');if(k>10){clearInterval(t);done()}},120);
+ function done(){el.classList.add('go');setTimeout(()=>el.remove(),900)}
+ el.onclick=()=>{clearInterval(t);done()};
+ document.body.style.overflow='hidden';
+ new MutationObserver((_,o)=>{if(!document.getElementById('intro')){document.body.style.overflow='';o.disconnect()}}).observe(document.body,{childList:true});
+})();
+</script>
+</body>
+</html>
