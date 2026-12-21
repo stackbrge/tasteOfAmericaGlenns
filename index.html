@@ -96,7 +96,25 @@ h2 small{font:700 14px var(--mono);color:var(--red-d);margin-left:10px;vertical-
 .info div{padding:12px 0;border-bottom:2px dashed var(--line)}
 .info b{display:block;font:700 12px var(--mono);color:var(--red-d)}
 
-footer{background:var(--red);color:#fff;text-align:center;padding:28px 20px;border-top:6px solid var(--blue);font-size:14px}
+/* footer: diner awning over a blue field */
+footer{background:var(--blue-d);color:#fff;}
+.awning{height:28px;position:relative;background:repeating-linear-gradient(90deg,var(--red) 0 40px,#fff 40px 80px)}
+.awning::after{content:"";position:absolute;left:0;right:0;top:100%;height:20px;background:inherit;
+ -webkit-mask:radial-gradient(circle at 20px 0,#000 19.5px,transparent 20px) 0 0/40px 20px repeat-x;mask:radial-gradient(circle at 20px 0,#000 19.5px,transparent 20px) 0 0/40px 20px repeat-x}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px;padding:64px 20px 40px}
+.foot .big{font:400 clamp(40px,5vw,60px)/1 var(--display)}
+.foot .big span{color:var(--red)}
+.foot p{opacity:.75;margin-top:12px;max-width:30ch;font-size:15px}
+.foot h4{font:700 12px var(--mono);letter-spacing:.08em;color:#ffffff99;margin-bottom:12px}
+.foot a{display:block;text-decoration:none;padding:3px 0;opacity:.9}
+.foot a:hover{text-decoration:underline;opacity:1}
+.sweet{background:#fff;color:var(--ink);border-radius:14px;padding:18px;transform:rotate(-1.5deg);border-top:6px solid var(--red)}
+.sweet h4{color:var(--red-d)}.sweet b{font:400 20px var(--display);color:var(--blue);display:block;line-height:1.1}
+.sweet p{color:var(--mute);opacity:1;margin-top:6px;font-size:14px}
+.stars-row{text-align:center;letter-spacing:.6em;color:#ffffff40;font-size:14px;padding-bottom:6px}
+.legal{border-top:2px dashed #ffffff30;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px;font:400 12px var(--mono);opacity:.75}
+.legal a{display:inline;opacity:1}
+@media(max-width:800px){.foot{grid-template-columns:1fr 1fr}.foot>div:first-child,.sweet{grid-column:1/-1}}
 
 /* loader */
 #intro{position:fixed;inset:0;z-index:100;cursor:pointer}
@@ -182,7 +200,17 @@ footer{background:var(--red);color:#fff;text-align:center;padding:28px 20px;bord
 </div></section>
 </main>
 
-<footer>© 2026 Glenn's Restaurant · close by Taste of America · Demo site, placeholder content</footer>
+<footer>
+  <div class="awning" aria-hidden="true"></div>
+  <div class="wrap foot">
+    <div><div class="big">Glenn's<span>.</span></div><p>Burgers, sandwiches and bagels, made fresh and served warm.</p></div>
+    <div><h4>MENU</h4><a href="#burgers">Burgers</a><a href="#sandwiches">Sandwiches</a><a href="#bagels-breakfast">Bagels</a><a href="#sides-drinks">Sides &amp; Drinks</a></div>
+    <div><h4>VISIT</h4><a href="#visit">Hours &amp; map</a><a href="tel:+15555550123">(555) 555-0123</a><a href="#about">Our story</a></div>
+    <div class="sweet"><h4>SWEET TOOTH?</h4><b>Taste of America</b><p>Our dessert neighbor, close by. Save room.</p></div>
+  </div>
+  <div class="stars-row" aria-hidden="true">★ ★ ★ ★ ★</div>
+  <div class="wrap legal"><span>THANK YOU · COME AGAIN</span><span>© 2026 Glenn's Restaurant · Demo site, placeholder content</span><a href="#top">Back to top ↑</a></div>
+</footer>
 
 <script>
 const MENU={
